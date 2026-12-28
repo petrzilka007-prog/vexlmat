@@ -1,0 +1,17 @@
+{
+  "featured": [],
+  "extensions": [
+    {
+      "id": "vexlmat",
+      "repo": "https://github.com/petrzilka007-prog/vexlmat",
+      "name": "Vexlmat",
+      "version": "1.1.1",
+      "min_lnbits_version": "1.7.0",
+      "short_description": "VEXLMAT: vlastní kopie rozšíření Bleskomat",
+      "icon": "https://github.com/petrzilka007-prog/vexlmat/raw/main/static/image/vexlmat.png",
+      "archive": "https://github.com/petrzilka007-prog/vexlmat/archive/refs/tags/v1.1.1.zip",
+      "hash": "3665b112b0a6c978d5f73a463d8de9ac8f553ac42ad1aa0401e83231ee29bb81",
+      "details_link": "https://raw.githubusercontent.com/petrzilka007-prog/vexlmat/main/config.json"
+    }
+  ]
+}
