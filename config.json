@@ -1,10 +1,14 @@
 {
   "id": "vexlmat",
   "name": "Vexlmat",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "short_description": "VEXLMAT: vlastní kopie rozšíření Bleskomat (lnbits/bleskomat)",
   "tile": "/vexlmat/static/image/vexlmat.png",
-  "contributors": ["chill117", "lnbits", "petrzilka007-prog"],
+  "contributors": [
+    "chill117",
+    "lnbits",
+    "petrzilka007-prog"
+  ],
   "min_lnbits_version": "1.7.0",
   "images": [],
   "description_md": "https://raw.githubusercontent.com/petrzilka007-prog/vexlmat/main/description.md",

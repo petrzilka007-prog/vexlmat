@@ -114,7 +114,7 @@ window.app = Vue.createApp({
       lines.push('callbackUrl=' + window.vexlmat_vars.callback_url)
       lines.push('shorten=true')
       var content = lines.join('\n')
-      var status = Quasar.exportFile('bleskomat.conf', content, 'text/plain')
+      var status = Quasar.exportFile('vexlmat.conf', content, 'text/plain')
       if (status !== true) {
         Quasar.plugins.Notify.create({
           message: 'Browser denied file download...',
