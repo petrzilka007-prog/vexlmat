@@ -8,54 +8,54 @@ from loguru import logger
 from starlette.exceptions import HTTPException
 
 from .crud import (
-    create_bleskomat,
-    delete_bleskomat,
-    get_bleskomat,
-    get_bleskomats,
-    update_bleskomat,
+    create_vexlmat,
+    delete_vexlmat,
+    get_vexlmat,
+    get_vexlmats,
+    update_vexlmat,
 )
 from .exchange_rates import fetch_fiat_exchange_rate
-from .models import Bleskomat, CreateBleskomat
+from .models import Vexlmat, CreateVexlmat
 
-bleskomat_api_router = APIRouter()
+vexlmat_api_router = APIRouter()
 
 
-@bleskomat_api_router.get("/api/v1/bleskomats")
-async def api_bleskomats(
+@vexlmat_api_router.get("/api/v1/vexlmats")
+async def api_vexlmats(
     wallet: WalletTypeInfo = Depends(require_admin_key),
     all_wallets: bool = Query(False),
-) -> list[Bleskomat]:
+) -> list[Vexlmat]:
     wallet_ids = [wallet.wallet.id]
 
     if all_wallets:
         user = await get_user(wallet.wallet.user)
         wallet_ids = user.wallet_ids if user else []
 
-    return await get_bleskomats(wallet_ids)
+    return await get_vexlmats(wallet_ids)
 
 
-@bleskomat_api_router.get("/api/v1/bleskomat/{bleskomat_id}")
-async def api_bleskomat_retrieve(
-    bleskomat_id, wallet: WalletTypeInfo = Depends(require_admin_key)
-) -> Bleskomat:
-    bleskomat = await get_bleskomat(bleskomat_id)
+@vexlmat_api_router.get("/api/v1/vexlmat/{vexlmat_id}")
+async def api_vexlmat_retrieve(
+    vexlmat_id, wallet: WalletTypeInfo = Depends(require_admin_key)
+) -> Vexlmat:
+    vexlmat = await get_vexlmat(vexlmat_id)
 
-    if not bleskomat or bleskomat.wallet != wallet.wallet.id:
+    if not vexlmat or vexlmat.wallet != wallet.wallet.id:
         raise HTTPException(
             status_code=HTTPStatus.NOT_FOUND,
-            detail="Bleskomat configuration not found.",
+            detail="Vexlmat configuration not found.",
         )
 
-    return bleskomat
+    return vexlmat
 
 
-@bleskomat_api_router.post("/api/v1/bleskomat")
-@bleskomat_api_router.put("/api/v1/bleskomat/{bleskomat_id}")
-async def api_bleskomat_create_or_update(
-    data: CreateBleskomat,
+@vexlmat_api_router.post("/api/v1/vexlmat")
+@vexlmat_api_router.put("/api/v1/vexlmat/{vexlmat_id}")
+async def api_vexlmat_create_or_update(
+    data: CreateVexlmat,
     wallet: WalletTypeInfo = Depends(require_admin_key),
-    bleskomat_id=None,
-) -> Bleskomat:
+    vexlmat_id=None,
+) -> Vexlmat:
     fiat_currency = data.fiat_currency
     exchange_rate_provider = data.exchange_rate_provider
     try:
@@ -72,34 +72,34 @@ async def api_bleskomat_create_or_update(
             """,
         ) from exc
 
-    if bleskomat_id:
-        bleskomat = await get_bleskomat(bleskomat_id)
-        if not bleskomat or bleskomat.wallet != wallet.wallet.id:
+    if vexlmat_id:
+        vexlmat = await get_vexlmat(vexlmat_id)
+        if not vexlmat or vexlmat.wallet != wallet.wallet.id:
             raise HTTPException(
                 status_code=HTTPStatus.NOT_FOUND,
-                detail="Bleskomat configuration not found.",
+                detail="Vexlmat configuration not found.",
             )
 
         for k, v in data.model_dump().items():
-            setattr(bleskomat, k, v)
-        bleskomat = await update_bleskomat(bleskomat)
+            setattr(vexlmat, k, v)
+        vexlmat = await update_vexlmat(vexlmat)
     else:
-        bleskomat = await create_bleskomat(wallet_id=wallet.wallet.id, data=data)
+        vexlmat = await create_vexlmat(wallet_id=wallet.wallet.id, data=data)
 
-    assert bleskomat
-    return bleskomat
+    assert vexlmat
+    return vexlmat
 
 
-@bleskomat_api_router.delete("/api/v1/bleskomat/{bleskomat_id}")
-async def api_bleskomat_delete(
-    bleskomat_id, wallet: WalletTypeInfo = Depends(require_admin_key)
+@vexlmat_api_router.delete("/api/v1/vexlmat/{vexlmat_id}")
+async def api_vexlmat_delete(
+    vexlmat_id, wallet: WalletTypeInfo = Depends(require_admin_key)
 ) -> None:
-    bleskomat = await get_bleskomat(bleskomat_id)
+    vexlmat = await get_vexlmat(vexlmat_id)
 
-    if not bleskomat or bleskomat.wallet != wallet.wallet.id:
+    if not vexlmat or vexlmat.wallet != wallet.wallet.id:
         raise HTTPException(
             status_code=HTTPStatus.NOT_FOUND,
-            detail="Bleskomat configuration not found.",
+            detail="Vexlmat configuration not found.",
         )
 
-    await delete_bleskomat(bleskomat_id)
+    await delete_vexlmat(vexlmat_id)

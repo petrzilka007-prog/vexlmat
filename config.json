@@ -1,13 +1,13 @@
 {
-  "id": "bleskomat",
-  "name": "Bleskomat",
+  "id": "vexlmat",
+  "name": "Vexlmat",
   "version": "1.1.1",
-  "short_description": "Connect a Bleskomat ATM to an lnbits",
-  "tile": "/bleskomat/static/image/bleskomat.png",
-  "contributors": ["chill117"],
+  "short_description": "VEXLMAT: vlastní kopie rozšíření Bleskomat (lnbits/bleskomat)",
+  "tile": "/vexlmat/static/image/vexlmat.png",
+  "contributors": ["chill117", "lnbits", "petrzilka007-prog"],
   "min_lnbits_version": "1.7.0",
   "images": [],
-  "description_md": "https://raw.githubusercontent.com/lnbits/bleskomat/main/description.md",
-  "terms_and_conditions_md": "https://raw.githubusercontent.com/lnbits/bleskomat/main/toc.md",
+  "description_md": "https://raw.githubusercontent.com/petrzilka007-prog/vexlmat/main/description.md",
+  "terms_and_conditions_md": "https://raw.githubusercontent.com/petrzilka007-prog/vexlmat/main/toc.md",
   "license": "MIT"
 }

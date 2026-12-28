@@ -8,25 +8,25 @@ from .exchange_rates import exchange_rate_providers_serializable, fiat_currencie
 from .helpers import get_callback_url
 
 
-def bleskomat_renderer():
-    return template_renderer(["bleskomat/templates"])
+def vexlmat_renderer():
+    return template_renderer(["vexlmat/templates"])
 
 
-bleskomat_generic_router = APIRouter()
+vexlmat_generic_router = APIRouter()
 
 
-@bleskomat_generic_router.get("/", response_class=HTMLResponse)
+@vexlmat_generic_router.get("/", response_class=HTMLResponse)
 async def index(req: Request, user: User = Depends(check_user_exists)):
-    bleskomat_vars = {
+    vexlmat_vars = {
         "callback_url": get_callback_url(req),
         "exchange_rate_providers": exchange_rate_providers_serializable,
         "fiat_currencies": fiat_currencies,
     }
-    return bleskomat_renderer().TemplateResponse(
-        "bleskomat/index.html",
+    return vexlmat_renderer().TemplateResponse(
+        "vexlmat/index.html",
         {
             "request": req,
             "user": user.model_dump_json(),
-            "bleskomat_vars": bleskomat_vars,
+            "vexlmat_vars": vexlmat_vars,
         },
     )

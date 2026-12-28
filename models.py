@@ -14,7 +14,7 @@ from .exchange_rates import exchange_rate_providers, fiat_currencies
 from .helpers import LnurlValidationError, get_callback_url
 
 
-class CreateBleskomat(BaseModel):
+class CreateVexlmat(BaseModel):
     name: str = Query(...)
     fiat_currency: str = Query(...)
     exchange_rate_provider: str = Query(...)
@@ -42,7 +42,7 @@ class CreateBleskomat(BaseModel):
         return str(v)
 
 
-class Bleskomat(BaseModel):
+class Vexlmat(BaseModel):
     id: str
     wallet: str
     api_key_id: str
@@ -54,9 +54,9 @@ class Bleskomat(BaseModel):
     fee: str
 
 
-class BleskomatLnurl(BaseModel):
+class VexlmatLnurl(BaseModel):
     id: str
-    bleskomat: str
+    vexlmat: str
     wallet: str
     hash: str
     tag: str
@@ -138,7 +138,7 @@ class BleskomatLnurl(BaseModel):
         now = int(time.time())
         result = await conn.execute(
             """
-            UPDATE bleskomat.bleskomat_lnurls
+            UPDATE vexlmat.vexlmat_lnurls
             SET remaining_uses = remaining_uses - 1, updated_time = :now
             WHERE id = :id AND remaining_uses > 0
             """,

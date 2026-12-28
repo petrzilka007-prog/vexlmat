@@ -1,20 +1,20 @@
 from fastapi import APIRouter
 
 from .db import db
-from .views import bleskomat_generic_router
-from .views_api import bleskomat_api_router
-from .views_lnurl import bleskomat_lnurl_router
+from .views import vexlmat_generic_router
+from .views_api import vexlmat_api_router
+from .views_lnurl import vexlmat_lnurl_router
 
-bleskomat_static_files = [
+vexlmat_static_files = [
     {
-        "path": "/bleskomat/static",
-        "name": "bleskomat_static",
+        "path": "/vexlmat/static",
+        "name": "vexlmat_static",
     }
 ]
 
-bleskomat_ext: APIRouter = APIRouter(prefix="/bleskomat", tags=["Bleskomat"])
-bleskomat_ext.include_router(bleskomat_generic_router)
-bleskomat_ext.include_router(bleskomat_api_router)
-bleskomat_ext.include_router(bleskomat_lnurl_router)
+vexlmat_ext: APIRouter = APIRouter(prefix="/vexlmat", tags=["Vexlmat"])
+vexlmat_ext.include_router(vexlmat_generic_router)
+vexlmat_ext.include_router(vexlmat_api_router)
+vexlmat_ext.include_router(vexlmat_lnurl_router)
 
-__all__ = ["bleskomat_ext", "bleskomat_static_files", "db"]
+__all__ = ["vexlmat_ext", "vexlmat_static_files", "db"]
