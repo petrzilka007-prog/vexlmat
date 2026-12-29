@@ -10,7 +10,7 @@
       "short_description": "Propojení automatu VEXLMAT s peněženkou LNbits",
       "icon": "https://github.com/petrzilka007-prog/vexlmat/raw/main/static/image/vexlmat.png",
       "archive": "https://github.com/petrzilka007-prog/vexlmat/archive/refs/tags/v1.1.4.zip",
-      "hash": "8a9f0605a64aa434e131786a95ade870b9388fa880de037f280caa7e3c67e761",
+      "hash": "d4d723e1ff1dd391940db72b7ec4578151170e62bce78b355f21a331fe789d93",
       "details_link": "https://raw.githubusercontent.com/petrzilka007-prog/vexlmat/main/config.json"
     }
   ]
