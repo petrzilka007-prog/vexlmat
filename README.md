@@ -2,9 +2,7 @@
 
 <small>For more about LNBits extension check [this tutorial](https://github.com/lnbits/lnbits/wiki/LNbits-Extensions)</small>
 
-> VEXLMAT is a renamed copy of the [lnbits/bleskomat](https://github.com/lnbits/bleskomat) extension (MIT licence). Code is unchanged apart from the name, ID and URL prefix (`/vexlmat`). The exported config file is called `vexlmat.conf`.
-
-This extension allows you to connect a Vexlmat ATM to an lnbits wallet. It will work with both the [open-source DIY Vexlmat ATM project](https://github.com/samotari/bleskomat) as well as the [commercial Vexlmat ATM](https://www.bleskomat.com/).
+Rozšíření propojí automat VEXLMAT s peněženkou v LNbits. Licence MIT (viz `LICENSE`).
 
 ## Připojení automatu VEXLMAT
 

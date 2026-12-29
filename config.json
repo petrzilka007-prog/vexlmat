@@ -2,7 +2,7 @@
   "id": "vexlmat",
   "name": "Vexlmat",
   "version": "1.1.4",
-  "short_description": "VEXLMAT: vlastní kopie rozšíření Bleskomat (lnbits/bleskomat)",
+  "short_description": "Propojení automatu VEXLMAT s peněženkou LNbits",
   "tile": "/vexlmat/static/image/vexlmat.png",
   "contributors": [
     "chill117",
