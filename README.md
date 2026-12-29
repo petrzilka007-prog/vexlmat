@@ -9,7 +9,7 @@ This extension allows you to connect a Vexlmat ATM to an lnbits wallet. It will 
 ## Připojení automatu VEXLMAT
 
 1. V rozšíření klikni na „Add Vexlmat“, vyber peněženku, měnu (CZK), zdroj kurzu a poplatek, pak „Done“.
-2. Ikonou exportu stáhni `vexlmat.conf` a zkontroluj řádek `callbackUrl=` (veřejná adresa končící `/vexlmat/u`, bez `:8443`).
+2. Ikonou exportu stáhni `vexlmat.conf` a zkontroluj řádek `callbackUrl=` (adresa LNbits dostupná z internetu, zakončená `/vexlmat/u`).
 3. Na automatu otevři Wi-Fi menu (po zapnutí během 3s odpočtu stiskni tlačítko, připoj telefon k síti `VEXLMAT-xxxxxx`).
 4. V menu „Načíst nastavení ze souboru (.conf)“ vyber soubor, zkontroluj pole a stiskni „Uložit“.
 
