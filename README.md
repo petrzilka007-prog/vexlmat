@@ -6,17 +6,14 @@
 
 This extension allows you to connect a Vexlmat ATM to an lnbits wallet. It will work with both the [open-source DIY Vexlmat ATM project](https://github.com/samotari/bleskomat) as well as the [commercial Vexlmat ATM](https://www.bleskomat.com/).
 
-## Connect Your Vexlmat ATM
+## Připojení automatu VEXLMAT
 
-- Click the "Add Vexlmat" button on this page to begin.
-- Choose a wallet. This will be the wallet that is used to pay satoshis to your ATM customers.
-- Choose the fiat currency. This should match the fiat currency that your ATM accepts.
-- Pick an exchange rate provider. This is the API that will be used to query the fiat to satoshi exchange rate at the time your customer attempts to withdraw their funds.
-- Set your ATM's fee percentage.
-- Click the "Done" button.
-- Find the new Vexlmat in the list and then click the export icon to download a new configuration file for your ATM.
-- Copy the configuration file ("vexlmat.conf") to your ATM's SD card.
-- Restart Your Vexlmat ATM. It should automatically reload the configurations from the SD card.
+1. V rozšíření klikni na „Add Vexlmat“, vyber peněženku, měnu (CZK), zdroj kurzu a poplatek, pak „Done“.
+2. Ikonou exportu stáhni `vexlmat.conf` a zkontroluj řádek `callbackUrl=` (veřejná adresa končící `/vexlmat/u`, bez `:8443`).
+3. Na automatu otevři Wi-Fi menu (po zapnutí během 3s odpočtu stiskni tlačítko, připoj telefon k síti `VEXLMAT-xxxxxx`).
+4. V menu „Načíst nastavení ze souboru (.conf)“ vyber soubor, zkontroluj pole a stiskni „Uložit“.
+
+Řádek `shorten=true` automat přeskočí, QR zkracuje vždy. Soubor obsahuje tajný klíč, nikomu ho neposílej.
 
 ## How Does It Work?
 
